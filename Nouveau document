@@ -1,0 +1,87 @@
+Jour 4 — Éclairage automatique, version simple avec Arduino UNO + LDR + LED, puis une version avec relais si tu veux commander une vraie lampe.
+
+⚠️ Pour commencer, utilise la LED basse tension. Ne branche pas directement du 220 V sur la breadboard.
+
+🔧 Composants
+
+Arduino UNO
+LDR                 ×1
+Résistance 10 kΩ    ×1
+LED ×1
+Résistance 220 Ω    ×1
+Breadboard
+Fils Dupont
+
+🔌 Schéma de montage
+                    +5V Arduino
+                       │
+                       │
+                      LDR
+                       │
+                       ├────────────── A0
+                       │
+                    10 kΩ
+                       │
+                       │
+                      GND
+LED
+Arduino D9
+    │
+    │
+   220Ω
+    │
+    │
+   LED
+    │
+    │
+   GND
+
+Connexions complètes
+
+Composant	Connexion Arduino
+
+LDR patte 1	                5V
+LDR patte 2	                A0
+Résistance 10 kΩ patte 1	A0
+Résistance 10 kΩ patte 2	GND
+LED anode (+)	            D9 via 220 Ω
+LED cathode (-)	            GND
+
+🧪 Comment régler le seuil
+
+Après avoir téléversé le programme :
+
+Ouvre Outils → Moniteur série dans Arduino IDE.
+Sélectionne 9600 bauds.
+Observe la valeur affichée.
+Éclaire la LDR avec une lampe.
+Puis couvre-la avec ta main.
+
+Tu verras quelque chose comme :
+
+Luminosite : 850
+-> Luminosite suffisante : LED OFF
+
+Luminosite : 120
+-> Obscurite detectee : LED ON
+
+Si la LED s'allume trop tôt ou trop tard, modifie :
+
+const int SEUIL_LUMINOSITE = 400;
+
+Par exemple :
+
+const int SEUIL_LUMINOSITE = 600;
+
+⚡ Version DigitaleDev avec relais
+
+Pour rendre le projet plus réaliste, tu peux remplacer la LED par un module relais 5 V.
+
+Arduino D9 ───────── IN
+Arduino 5V ───────── VCC
+Arduino GND ──────── GND
+
+Le programme reste pratiquement identique : au lieu de commander la LED, D9 commande le relais.
+
+Attention : si tu utilises une lampe secteur 220 V, le câblage doit être réalisé avec les protections appropriées et, idéalement, par une personne qualifiée. Pour ta vidéo du Jour 4, reste sur une LED ou une petite charge basse tension : c'est beaucoup plus sûr et suffisant pour démontrer le principe.
+
